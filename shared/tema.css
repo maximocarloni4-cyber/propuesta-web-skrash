@@ -1,0 +1,9 @@
+/* Skrash: colores y letras. Cambiá acá y cambia toda la web */
+:root{
+  --paper:#FBF1E3; --paper2:#F3E2CB; --field:#FFFBF4;
+  --ink:#1C1B18; --soft:#3F3A33; --muted:#6A6155;
+  --line:#E3D0B6; --edge:#8D806D;
+  --accent:#1C1B18; --accent2:#2C5C86; --on:#FBF1E3; --accent-t:#2C5C86;
+  --disp:'Alfa Slab One',Georgia,serif; --sans:'Barlow',system-ui,sans-serif;
+  --dw:400; --ds:0.84; --ds3:0.9; --ls:0; --r:2px; --rb:2px;
+}
