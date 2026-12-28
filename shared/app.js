@@ -31,7 +31,7 @@ if(L){const m=new Map(),ul=$('ul',L),em=$('.vacia',L),go=$('.enviar',L),live=$('
   em.hidden=m.size>0;go.hidden=!m.size;
   const ex=$$('.chips',L).map(g=>g.dataset.l+': '+$('[aria-pressed=true]',g).textContent);
   go.href=wa([C.listaMsg,...[...m].map(([k,q])=>'• '+(C.unico?'':q+' x ')+k),...ex].join('\n'))};
- $$('[data-add]').forEach(b=>b.onclick=()=>{const s=b.parentNode.querySelector('select'),k=b.dataset.add+(s?' ('+s.value+')':'');
+ $$('[data-add]').forEach(b=>b.onclick=()=>{const s=[...b.parentNode.querySelectorAll('select')].map(x=>x.value).join(', '),k=b.dataset.add+(s?' ('+s+')':'');
   m.set(k,C.unico?1:(m.get(k)||0)+1);draw();live.textContent=k+' agregado a tu lista';
   const t=b.textContent;b.textContent='Agregado';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=b.dataset.t||t,1200);b.dataset.t=b.dataset.t||t});
  $$('.chips',L).forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});draw()}

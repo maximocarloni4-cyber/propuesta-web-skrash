@@ -289,7 +289,27 @@ window.NEG={
      "#4E6F88"
     ]
    ],
-   "k": "Camisas y blusas"
+   "k": "Camisas y blusas",
+   "pt": [
+    {
+     "n": "Camisa",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "n": "Chaleco",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    }
+   ]
   },
   {
    "id": "top-morley",
@@ -546,7 +566,28 @@ window.NEG={
      "#fff"
     ]
    ],
-   "k": "Tops, chalecos y blazers"
+   "k": "Tops, chalecos y blazers",
+   "pt": [
+    {
+     "n": "Top",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "n": "Short",
+     "o": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ]
+    }
+   ]
   },
   {
    "id": "top-cuadrado",
@@ -585,7 +626,28 @@ window.NEG={
      "#A2453F"
     ]
    ],
-   "k": "Tops, chalecos y blazers"
+   "k": "Tops, chalecos y blazers",
+   "pt": [
+    {
+     "n": "Top",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "n": "Short",
+     "o": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ]
+    }
+   ]
   },
   {
    "id": "vestido-paillettes",
@@ -743,7 +805,28 @@ window.NEG={
      "#2A2E33"
     ]
    ],
-   "k": "Vestidos y polleras"
+   "k": "Vestidos y polleras",
+   "pt": [
+    {
+     "n": "Pollera",
+     "o": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ]
+    },
+    {
+     "n": "Top",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    }
+   ]
   },
   {
    "id": "pollera-roja",
@@ -782,7 +865,28 @@ window.NEG={
      "#D8363E"
     ]
    ],
-   "k": "Vestidos y polleras"
+   "k": "Vestidos y polleras",
+   "pt": [
+    {
+     "n": "Pollera",
+     "o": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ]
+    },
+    {
+     "n": "Top",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    }
+   ]
   },
   {
    "id": "pollera-jean",
@@ -822,7 +926,28 @@ window.NEG={
      "#8FB0BD"
     ]
    ],
-   "k": "Vestidos y polleras"
+   "k": "Vestidos y polleras",
+   "pt": [
+    {
+     "n": "Pollera",
+     "o": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+     ]
+    },
+    {
+     "n": "Musculosa",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    }
+   ]
   },
   {
    "id": "short-sastrero",
@@ -1097,7 +1222,29 @@ window.NEG={
      "#EFEBE4"
     ]
    ],
-   "k": "Camisas"
+   "k": "Camisas",
+   "pt": [
+    {
+     "n": "Camisa",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ]
+    },
+    {
+     "n": "Bermuda",
+     "o": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ]
+    }
+   ]
   },
   {
    "id": "polo-tejido",
@@ -1137,7 +1284,29 @@ window.NEG={
      "#A3957A"
     ]
    ],
-   "k": "Camisas"
+   "k": "Camisas",
+   "pt": [
+    {
+     "n": "Polo",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ]
+    },
+    {
+     "n": "Bermuda",
+     "o": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ]
+    }
+   ]
   },
   {
    "id": "remera-hilo-rayada",
@@ -1366,7 +1535,29 @@ window.NEG={
      "#2A2527"
     ]
    ],
-   "k": "Remeras y musculosas"
+   "k": "Remeras y musculosas",
+   "pt": [
+    {
+     "n": "Remera",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ]
+    },
+    {
+     "n": "Bermuda",
+     "o": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+     ]
+    }
+   ]
   },
   {
    "id": "musculosa-lavada",
@@ -1446,7 +1637,29 @@ window.NEG={
      "#D3C1AC"
     ]
    ],
-   "k": "Remeras y musculosas"
+   "k": "Remeras y musculosas",
+   "pt": [
+    {
+     "n": "Remera",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ]
+    },
+    {
+     "n": "Short",
+     "o": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ]
+    }
+   ]
   },
   {
    "id": "jean-ancho",
