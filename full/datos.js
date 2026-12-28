@@ -1507,11 +1507,11 @@ window.NEG={
    "d": "Ancho y con caída. De vestir, pero cómodo.",
    "c": "Hombre",
    "p": 0,
-   "i": "sastre-gris",
+   "i": "sastre-gris2",
    "g": [
     "sastre-marron",
     "sastre-crudo",
-    "sastre-gris2"
+    "sastre-gris"
    ],
    "o": [
     "38",
@@ -1539,7 +1539,7 @@ window.NEG={
    "col": [
     [
      "Gris",
-     "sastre-gris",
+     "sastre-gris2",
      "#9A9AA0"
     ],
     [

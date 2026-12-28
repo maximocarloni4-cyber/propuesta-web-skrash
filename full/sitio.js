@@ -6,8 +6,8 @@ let loc='';try{loc=localStorage.getItem('skrash.loc')||''}catch(e){}
 const pinta=()=>{if(loc)B.dataset.l=loc;$$('[data-loc]').forEach(b=>{const s=b.dataset.loc===loc;b.setAttribute('aria-pressed',s);if('tx'in b.dataset)b.textContent=s?'Es tu local':'Elegir '+b.dataset.loc})};
 const enLoc=()=>loc?' en '+loc:'';
 B.addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(!b)return;loc=b.dataset.loc;try{localStorage.setItem('skrash.loc',loc)}catch(x){}pinta();F.aviso('Tu local: '+loc);hay();B.dispatchEvent(new Event('loc'))});
-// Colores: cambian la foto y la percha se mueve
-B.addEventListener('click',e=>{const b=e.target.closest('[data-co]');if(!b)return;const c=b.closest('.pr,.fi'),f=c.matches('.fi')?$('.fo'):c;$$('[data-co]',c).forEach(x=>x.setAttribute('aria-pressed',x===b));$('.im img,#gr',c).src=im(b.dataset.co);f.classList.remove('mov');void f.offsetWidth;f.classList.add('mov');const n=$('#cn');if(n&&c.matches('.fi')){n.textContent=b.dataset.cn;hay()}
+// Colores: cambian la foto de la prenda
+B.addEventListener('click',e=>{const b=e.target.closest('[data-co]');if(!b)return;const c=b.closest('.pr,.fi');$$('[data-co]',c).forEach(x=>x.setAttribute('aria-pressed',x===b));$('.im img,#gr',c).src=im(b.dataset.co);const n=$('#cn');if(n&&c.matches('.fi')){n.textContent=b.dataset.cn;hay()}
  if(c.matches('.pr'))$$('a',c).forEach(a=>a.href=a.getAttribute('href').split('#')[0]+'#'+encodeURIComponent(b.dataset.cn))});
 // Ficha
 const fi=$('.fi'),it=fi&&by(fi.dataset.id);
@@ -15,8 +15,8 @@ function hay(){if(it)$('#hay').href=wa(`Hola Skrash! ¿Tienen${enLoc()} esta pre
 if(it){B.addEventListener('elige',hay);const q=decodeURIComponent(location.hash.slice(1)),b=q&&$$('.da [data-co]').find(x=>x.dataset.cn===q);if(b)b.click();hay();
  $$('[data-ft]').forEach(b=>b.onclick=()=>$('#gr').src=im(b.dataset.ft));
  $('[data-lleva]').onclick=()=>{F.sumar(it.id,$('#cn').textContent+'|'+F.val($('#ta')));F.aviso(it.n+': a la bolsa')}}
-// Perchero
-const qui=$('#qui');if(qui){const cp=$('#cp'),v=()=>{const q=F.val(qui);$$('.riel').forEach(r=>{let n=0;$$('.pr',r).forEach(p=>{const ok=(q==='Todo'||p.dataset.c===q)&&(!cp.checked||by(p.dataset.id).p);p.hidden=!ok;n+=!!ok});r.hidden=!n})};
+// Catálogo
+const qui=$('#qui');if(qui){const cp=$('#cp'),v=()=>{const q=F.val(qui);$$('.riel').forEach(r=>{let n=0;$$('.pr',r).forEach(p=>{const ok=(q==='Todo'||p.dataset.c===q)&&(!cp.checked||by(p.dataset.id).p);p.hidden=!ok;n+=!!ok});r.hidden=!n;const a=$('.cats a[href="#'+r.id+'"]');if(a)a.hidden=!n})};
  const h=()=>{const q=location.hash.slice(1),b=$$('button',qui).find(x=>x.textContent===q);if(b){$$('button',qui).forEach(x=>x.setAttribute('aria-pressed',x===b));scrollTo(0,0)}v()};qui.addEventListener('elige',v);cp.onchange=v;addEventListener('hashchange',h);h()}
 // Tu próximo look: de a una prenda
 const maz=$('.maz');if(maz){let l=[],g=[];const lq=$('#lq'),si=$('#si'),no=$('#no'),
@@ -36,7 +36,7 @@ const li=$('.li');if(li){const en=$('#en'),fo=$('.bol form'),di=$('#di'),nom=$('
  const msg=()=>{const falta=F.ped.some(x=>!by(x.id).p),v=F.val(en),t=F.total();$('.tot b').textContent=t?pesos(t):'A consultar';$('.nt').textContent=falta&&t?'Falta sumar lo que dice "Consultá el precio".':'';di.hidden=v!=='Envío';
   $('#wp').href=wa(`Hola Skrash!${nom.value.trim()?' Soy '+nom.value.trim()+'.':''} Quiero esto:\n`+F.ped.map(x=>`• ${x.q>1?x.q+' x ':''}${by(x.id).n}, ${col(x).toLowerCase()}, talle ${tal(x)||'a definir'}, ${by(x.id).p?pesos(by(x.id).p*x.q):'precio a consultar'}`).join('\n')+`\n\nTotal: ${t?pesos(t)+(falta?' más lo que falta consultar':''):'a consultar'}${v?'\nEntrega: '+v+(v==='Envío'&&$('input',di).value.trim()?' a '+$('input',di).value.trim():''):''}`)};
  const marca=()=>{if(loc)$$('button',en).forEach(b=>b.setAttribute('aria-pressed',b.textContent==='Retiro en '+loc));msg()};
- F.cambio(()=>{const p=F.ped;$('.vac').hidden=!!p.length;fo.hidden=!p.length;$('.aso').innerHTML=p.slice(0,4).map(x=>`<img src="${fot(x)}" alt="">`).join('');
+ F.cambio(()=>{const p=F.ped;$('.vac').hidden=!!p.length;fo.hidden=!p.length;
   li.innerHTML=p.map((x,j)=>{const i=by(x.id),k=esc(x.id+'|'+x.o);return`<li><img src="${fot(x)}" alt=""><div><a href="${F.url(i.id)}#${encodeURIComponent(col(x))}">${esc(i.n)}</a>${esc(col(x))}<br><select data-j="${j}" aria-label="Talle de ${esc(i.n)}"><option value="">Talle a definir</option>${i.o.map(o=>`<option${o===tal(x)?' selected':''}>${o}</option>`).join('')}</select></div><div class="dr"><p class="su">${i.p?pesos(i.p*x.q):'A consultar'}</p><div class="ca"><button type="button" data-n="${j}|-1" aria-label="Uno menos">−</button><span>${x.q}</span><button type="button" data-n="${j}|1" aria-label="Uno más">+</button></div></div></li>`}).join('');msg()});
  li.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const[j,n]=b.dataset.n.split('|').map(Number),x=F.ped[j];F.cant(x.id,x.o,x.q+n)});
  li.addEventListener('change',e=>{const x=F.ped[e.target.dataset.j],o=col(x)+'|'+e.target.value,y=F.ped.find(z=>z.id===x.id&&z.o===o);if(y){y.q+=x.q;F.cant(x.id,x.o,0)}else{x.o=o;F.emite()}});
